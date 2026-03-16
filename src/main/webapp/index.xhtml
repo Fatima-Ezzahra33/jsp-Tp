@@ -1,0 +1,211 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+        "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="jakarta.faces.html">
+
+<h:head>
+    <title>TP JSF — Abdessettar Fatima-Ezzahra</title>
+    <h:outputStylesheet>
+        @import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300;400;500;600&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap');
+
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            font-family: 'IBM Plex Sans', sans-serif;
+            background: #f4f7fb;
+            color: #1a2540;
+            min-height: 100vh;
+        }
+
+        .top-bar {
+            height: 4px;
+            background: linear-gradient(90deg, #1d4ed8, #60a5fa);
+        }
+
+        header {
+            background: #fff;
+            border-bottom: 1px solid #dde6f5;
+            padding: 1.25rem 2.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .header-left h1 {
+            font-size: 1rem;
+            font-weight: 600;
+            color: #1a2540;
+            letter-spacing: -0.01em;
+        }
+
+        .header-left p {
+            font-size: 0.78rem;
+            color: #7a99c4;
+            margin-top: 0.15rem;
+            font-weight: 300;
+        }
+
+        .header-right {
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 0.72rem;
+            color: #1d4ed8;
+            background: #eff5ff;
+            border: 1px solid #c7d9f8;
+            padding: 0.3rem 0.75rem;
+            border-radius: 4px;
+        }
+
+        main {
+            max-width: 780px;
+            margin: 4rem auto;
+            padding: 0 2rem;
+        }
+
+        .intro {
+            margin-bottom: 3rem;
+        }
+
+        .intro h2 {
+            font-size: 1.75rem;
+            font-weight: 600;
+            letter-spacing: -0.025em;
+            color: #1a2540;
+            line-height: 1.2;
+            margin-bottom: 0.75rem;
+        }
+
+        .intro h2 span {
+            color: #1d4ed8;
+        }
+
+        .intro p {
+            font-size: 0.95rem;
+            color: #5a7499;
+            font-weight: 300;
+            line-height: 1.7;
+            max-width: 480px;
+        }
+
+        .divider {
+            height: 1px;
+            background: #dde6f5;
+            margin-bottom: 2rem;
+        }
+
+        .cards {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.25rem;
+        }
+
+        @media (max-width: 560px) {
+            .cards { grid-template-columns: 1fr; }
+            header { padding: 1rem 1.25rem; flex-direction: column; align-items: flex-start; gap: 0.75rem; }
+            main { margin: 2.5rem auto; }
+        }
+
+        .card {
+            background: #fff;
+            border: 1px solid #dde6f5;
+            border-radius: 10px;
+            padding: 1.75rem;
+            transition: border-color 0.2s, box-shadow 0.2s;
+        }
+
+        .card:hover {
+            border-color: #93b4ec;
+            box-shadow: 0 4px 20px rgba(29,78,216,0.08);
+        }
+
+        .card-num {
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 0.7rem;
+            color: #93b4ec;
+            font-weight: 500;
+            letter-spacing: 0.1em;
+            margin-bottom: 1rem;
+        }
+
+        .card h3 {
+            font-size: 1rem;
+            font-weight: 600;
+            color: #1a2540;
+            margin-bottom: 0.5rem;
+            letter-spacing: -0.01em;
+        }
+
+        .card p {
+            font-size: 0.85rem;
+            color: #7a99c4;
+            line-height: 1.6;
+            font-weight: 300;
+            margin-bottom: 1.5rem;
+        }
+
+        .card a {
+            font-size: 0.85rem;
+            font-weight: 500;
+            color: #1d4ed8;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            transition: gap 0.2s;
+        }
+
+        .card a:hover { gap: 0.65rem; }
+        .card a::after { content: '→'; }
+
+        footer {
+            text-align: center;
+            padding: 3rem 2rem 2rem;
+            font-size: 0.78rem;
+            color: #b0c4de;
+            font-weight: 300;
+        }
+    </h:outputStylesheet>
+</h:head>
+
+<h:body>
+    <div class="top-bar"></div>
+
+    <header>
+        <div class="header-left">
+            <h1>Abdessettar Fatima-Ezzahra</h1>
+            <p>Travaux Pratiques · Jakarta Server Faces</p>
+        </div>
+        <div class="header-right">ENSA Tanger — 2026</div>
+    </header>
+
+    <main>
+        <div class="intro">
+            <h2>TP <span>JSF</span></h2>
+            <p>Deux exercices sur la liaison Vue/Bean, la navigation entre pages et la validation de formulaires avec Jakarta Faces.</p>
+        </div>
+
+        <div class="divider"></div>
+
+        <div class="cards">
+
+            <div class="card">
+                <div class="card-num">EX. 01</div>
+                <h3>Boucle &amp; Affichage</h3>
+                <p>Saisie d'un entier et affichage des 5 nombres suivants avec ui:repeat et varStatus.</p>
+                <h:link value="Accéder" outcome="Formulaire_Exercice1" />
+            </div>
+
+            <div class="card">
+                <div class="card-num">EX. 02</div>
+                <h3>Inscription &amp; Validation</h3>
+                <p>Formulaire d'enregistrement avec validation personnalisée de l'email et navigation entre pages.</p>
+                <h:link value="Accéder" outcome="Acceuil_Exercice2" />
+            </div>
+
+        </div>
+    </main>
+
+    <footer>
+        Jakarta EE 10 · WildFly 39.0.1.Final
+    </footer>
+</h:body>
+</html>

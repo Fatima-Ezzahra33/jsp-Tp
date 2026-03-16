@@ -1,0 +1,90 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+        "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:f="jakarta.faces.core"
+      xmlns:h="jakarta.faces.html">
+<h:head>
+    <title>Confirmation — Exercice 2</title>
+    <h:outputStylesheet>
+        @import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300;400;500;600&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap');
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+        body { font-family: 'IBM Plex Sans', sans-serif; background: #f4f7fb; color: #1a2540; min-height: 100vh; }
+        .top-bar { height: 4px; background: linear-gradient(90deg, #1d4ed8, #60a5fa); }
+        header { background: #fff; border-bottom: 1px solid #dde6f5; padding: 1.25rem 2.5rem; display: flex; align-items: center; justify-content: space-between; }
+        .header-left h1 { font-size: 1rem; font-weight: 600; color: #1a2540; }
+        .header-left p { font-size: 0.78rem; color: #7a99c4; margin-top: 0.15rem; font-weight: 300; }
+        .header-right { font-family: 'IBM Plex Mono', monospace; font-size: 0.72rem; color: #1d4ed8; background: #eff5ff; border: 1px solid #c7d9f8; padding: 0.3rem 0.75rem; border-radius: 4px; }
+        main { max-width: 520px; margin: 4rem auto; padding: 0 2rem; }
+        .page-title { font-size: 1.5rem; font-weight: 600; letter-spacing: -0.02em; color: #1a2540; margin-bottom: 0.5rem; }
+        .page-title span { color: #1d4ed8; }
+        .page-sub { font-size: 0.9rem; color: #7a99c4; font-weight: 300; line-height: 1.6; margin-bottom: 2.5rem; }
+        .divider { height: 1px; background: #dde6f5; margin-bottom: 2rem; }
+        .card { background: #fff; border: 1px solid #dde6f5; border-radius: 10px; padding: 2rem; }
+        .card-label { font-family: 'IBM Plex Mono', monospace; font-size: 0.68rem; color: #93b4ec; letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 1.5rem; }
+        .info-row { display: flex; justify-content: space-between; align-items: baseline; padding: 0.75rem 0; border-bottom: 1px solid #f0f4fb; }
+        .info-row:last-of-type { border-bottom: none; }
+        .info-key { font-size: 0.8rem; font-weight: 500; color: #7a99c4; }
+        .info-val { font-size: 0.9rem; font-weight: 400; color: #1a2540; }
+        .form-actions { margin-top: 1.75rem; padding-top: 1.25rem; border-top: 1px solid #dde6f5; display: flex; gap: 0.75rem; }
+        .btn-primary { font-family: 'IBM Plex Sans', sans-serif; font-size: 0.875rem; font-weight: 500; color: #fff; background: #1d4ed8; border: none; border-radius: 6px; padding: 0.65rem 1.5rem; cursor: pointer; transition: background 0.2s; }
+        .btn-primary:hover { background: #1a44c2; }
+        .btn-secondary { font-family: 'IBM Plex Sans', sans-serif; font-size: 0.875rem; font-weight: 500; color: #1d4ed8; background: #eff5ff; border: 1px solid #c7d9f8; border-radius: 6px; padding: 0.65rem 1.5rem; cursor: pointer; transition: background 0.2s; }
+        .btn-secondary:hover { background: #dbeafe; }
+        footer { text-align: center; padding: 3rem 2rem 2rem; font-size: 0.78rem; color: #b0c4de; font-weight: 300; }
+    </h:outputStylesheet>
+</h:head>
+<h:body>
+    <div class="top-bar"></div>
+    <header>
+        <div class="header-left">
+            <h1>Abdessettar Fatima-Ezzahra</h1>
+            <p>Exercice 2 · Confirmation d'inscription</p>
+        </div>
+        <div class="header-right">ENSA Tanger — 2026</div>
+    </header>
+
+    <main>
+        <h2 class="page-title">Confirmation <span>.</span></h2>
+        <p class="page-sub">Vérifiez vos informations avant de vous connecter.</p>
+        <div class="divider"></div>
+
+        <div class="card">
+            <div class="card-label">Récapitulatif</div>
+
+            <div class="info-row">
+                <span class="info-key">Prénom</span>
+                <span class="info-val"><h:outputText value="#{userBean.prenom}" /></span>
+            </div>
+            <div class="info-row">
+                <span class="info-key">Nom</span>
+                <span class="info-val"><h:outputText value="#{userBean.nom}" /></span>
+            </div>
+            <div class="info-row">
+                <span class="info-key">Sexe</span>
+                <span class="info-val"><h:outputText value="#{userBean.genre}" /></span>
+            </div>
+            <div class="info-row">
+                <span class="info-key">Date de naissance</span>
+                <span class="info-val">
+                    <h:outputText value="#{userBean.datenaissance}">
+                        <f:convertDateTime pattern="dd/MM/yyyy" />
+                    </h:outputText>
+                </span>
+            </div>
+            <div class="info-row">
+                <span class="info-key">Email</span>
+                <span class="info-val"><h:outputText value="#{userBean.email}" /></span>
+            </div>
+
+            <h:form>
+                <div class="form-actions">
+                    <h:commandButton styleClass="btn-primary" value="Se connecter" action="Acceuil_Exercice2" />
+                    <h:commandButton styleClass="btn-secondary" value="Modifier" action="Enregistrement_Exercice2" />
+                </div>
+            </h:form>
+        </div>
+    </main>
+
+    <footer>Jakarta EE 10 · WildFly 39.0.1.Final</footer>
+</h:body>
+</html>

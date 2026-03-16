@@ -1,0 +1,29 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<faces-config version="4.0"
+              xmlns="https://jakarta.ee/xml/ns/jakartaee"
+              xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+              xsi:schemaLocation="https://jakarta.ee/xml/ns/jakartaee
+                                  https://jakarta.ee/xml/ns/jakartaee/web-facesconfig_4_0.xsd">
+
+    <!-- Define navigation rules -->
+    <navigation-rule>
+        <from-view-id>/Accueuil_Exercice2.xhtml</from-view-id>
+        <navigation-case>
+            <from-outcome>ok</from-outcome>
+            <to-view-id>/compte.xhtml</to-view-id>
+        </navigation-case>
+        <navigation-case>
+            <from-outcome>not okay</from-outcome>
+            <to-view-id>/Accueuil_Exercice2.xhtml</to-view-id>
+        </navigation-case>
+    </navigation-rule>
+
+    <navigation-rule>
+        <from-view-id>/Accueuil_Exercice2.xhtml</from-view-id>
+        <navigation-case>
+            <from-outcome>ok</from-outcome>
+            <to-view-id>/Enregistrement_Exercice2.xhtml</to-view-id>
+        </navigation-case>
+    </navigation-rule>
+
+</faces-config>

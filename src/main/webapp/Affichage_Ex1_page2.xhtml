@@ -1,0 +1,65 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+        "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:ui="jakarta.faces.facelets"
+      xmlns:h="jakarta.faces.html">
+<h:head>
+    <title>Exercice 1 — Résultat</title>
+    <h:outputStylesheet>
+        @import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300;400;500;600&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap');
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+        body { font-family: 'IBM Plex Sans', sans-serif; background: #f4f7fb; color: #1a2540; min-height: 100vh; }
+        .top-bar { height: 4px; background: linear-gradient(90deg, #1d4ed8, #60a5fa); }
+        header { background: #fff; border-bottom: 1px solid #dde6f5; padding: 1.25rem 2.5rem; display: flex; align-items: center; justify-content: space-between; }
+        .header-left h1 { font-size: 1rem; font-weight: 600; color: #1a2540; }
+        .header-left p { font-size: 0.78rem; color: #7a99c4; margin-top: 0.15rem; font-weight: 300; }
+        .header-right { font-family: 'IBM Plex Mono', monospace; font-size: 0.72rem; color: #1d4ed8; background: #eff5ff; border: 1px solid #c7d9f8; padding: 0.3rem 0.75rem; border-radius: 4px; }
+        main { max-width: 480px; margin: 4rem auto; padding: 0 2rem; }
+        .page-title { font-size: 1.5rem; font-weight: 600; letter-spacing: -0.02em; color: #1a2540; margin-bottom: 0.5rem; }
+        .page-title span { color: #1d4ed8; }
+        .page-sub { font-size: 0.9rem; color: #7a99c4; font-weight: 300; line-height: 1.6; margin-bottom: 2.5rem; }
+        .divider { height: 1px; background: #dde6f5; margin-bottom: 2rem; }
+        .card { background: #fff; border: 1px solid #dde6f5; border-radius: 10px; padding: 2rem; }
+        .card-label { font-family: 'IBM Plex Mono', monospace; font-size: 0.68rem; color: #93b4ec; letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 1.5rem; }
+        .numbers-row { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-bottom: 2rem; }
+        .num-badge { font-family: 'IBM Plex Mono', monospace; font-size: 1.1rem; font-weight: 500; color: #1d4ed8; background: #eff5ff; border: 1px solid #c7d9f8; padding: 0.5rem 1rem; border-radius: 8px; min-width: 56px; text-align: center; }
+        .card-footer { padding-top: 1.25rem; border-top: 1px solid #f0f4fb; }
+        .btn-link { font-size: 0.85rem; font-weight: 500; color: #1d4ed8; text-decoration: none; display: inline-flex; align-items: center; gap: 0.4rem; transition: gap 0.2s; background: none; border: none; cursor: pointer; padding: 0; font-family: inherit; }
+        .btn-link:hover { gap: 0.65rem; }
+        .btn-link::before { content: '←'; }
+        footer { text-align: center; padding: 3rem 2rem 2rem; font-size: 0.78rem; color: #b0c4de; font-weight: 300; }
+    </h:outputStylesheet>
+</h:head>
+<h:body>
+    <div class="top-bar"></div>
+    <header>
+        <div class="header-left">
+            <h1>Abdessettar Fatima-Ezzahra</h1>
+            <p>Exercice 1 · Résultat</p>
+        </div>
+        <div class="header-right">ENSA Tanger — 2026</div>
+    </header>
+
+    <main>
+        <h2 class="page-title">Résultat <span>.</span></h2>
+        <p class="page-sub">Les 5 nombres suivant votre saisie.</p>
+        <div class="divider"></div>
+
+        <div class="card">
+            <div class="card-label">Nombres suivants</div>
+            <div class="numbers-row">
+                <ui:repeat value="#{bean.nextNumbers}" var="n" varStatus="s">
+                    <span class="num-badge"><h:outputText value="#{n}" /></span>
+                </ui:repeat>
+            </div>
+            <div class="card-footer">
+                <h:form>
+                    <h:commandLink styleClass="btn-link" value="Retour au formulaire" action="Formulaire_Exercice1" />
+                </h:form>
+            </div>
+        </div>
+    </main>
+
+    <footer>Jakarta EE 10 · WildFly 39.0.1.Final</footer>
+</h:body>
+</html>
